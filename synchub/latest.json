@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "0.2.372",
-  "publishedAt": "2026-11-29T10:00:56Z",
-  "notes": "## 0.2.372\n\nowes: none\n\nowes: none — re-pinned sync 0.10.62 → 0.10.64\n\nowes: none — re-pinned feed 0.6.43 → 0.6.45\n\nowes: none — re-pinned weather 0.6.43 → 0.6.45\n\nowes: none — re-pinned stocks 0.6.43 → 0.6.45\n\nowes: none — re-pinned notes 0.6.43 → 0.6.45\n\nowes: none — re-pinned tennis 0.6.43 → 0.6.45\n\nowes: none — re-pinned fetch 0.6.43 → 0.6.45\n\nowes: none — re-pinned tooling 0.1.131 → 0.1.135\n",
-  "releaseUrl": "https://github.com/Mambocoding/io/blob/main/synchub/notes/v0.2.372.md"
+  "version": "0.2.373",
+  "publishedAt": "2026-11-29T20:30:29Z",
+  "notes": "## 0.2.373\n\nowes: SyncDesk at its next re-pin — `uiModel` 43 adds *Feedback welcomed!* (SPEC-233 §1-§4): the `settings.feedback` destination and its Settings row above *About*, the frame facts' `feedback`, the platform block `settings.feedback/local`, the `feedback.draft` action and the outcome's `open` (`{href}`, `mailto:` only) and `copy` (`{text}`); an older reader shows neither the page nor the row. Nothing else for an operator: no migration, key, wire collection or default changes.\n",
+  "releaseUrl": "https://github.com/Mambocoding/io/blob/main/synchub/notes/v0.2.373.md"
 }
