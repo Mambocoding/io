@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "0.2.390",
-  "publishedAt": "2026-12-04T21:00:23Z",
-  "notes": "## 0.2.390\n\nowes: none\nowes: none — a library job (encryption at rest, a volume move) that ended at once is no longer left counted as running, so waiting for the jobs, a clean shutdown included, ends (SPEC-234 §7, §10)\n",
-  "releaseUrl": "https://github.com/Mambocoding/io/blob/main/synchub/notes/v0.2.390.md"
+  "version": "0.2.391",
+  "publishedAt": "2026-12-04T21:57:05Z",
+  "notes": "## 0.2.391\n\nowes: none — `:engine:windowsZip` runs under the configuration cache again (the release workflow's engine job and the local release); the zip it writes is unchanged (SPEC-242)\n",
+  "releaseUrl": "https://github.com/Mambocoding/io/blob/main/synchub/notes/v0.2.391.md"
 }
