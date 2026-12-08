@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "0.2.398",
-  "publishedAt": "2026-12-07T15:26:09Z",
-  "notes": "## 0.2.398\n\nowes: none — the opening refresh of stocks, weather, feeds and tennis now answers within about 8 s with the stored data and a background note, and a source whose last attempt failed no longer keeps its view stale; no migration, key, wire shape or default changes, and a rollback loses nothing.\n\nowes: none — the egress client's clock and lookup pool are now constructor parameters whose defaults are the monotonic clock and the same eight-thread view, so only a test can tell; no migration, key, wire shape or default changes, and a rollback loses nothing.\n",
-  "releaseUrl": "https://github.com/Mambocoding/io/blob/main/synchub/notes/v0.2.398.md"
+  "version": "0.2.399",
+  "publishedAt": "2026-12-08T16:30:44Z",
+  "notes": "## 0.2.399\n\nowes: none — `PUT files/v1/devices/{deviceId}/master-wrap` and `GET files/v1/devices/self/master-wrap` are new routes (a trusted device's master-key wrap, read by the device it names), `PUT files/v1/shares/{id}/device-wraps` is a new route and `GET files/v1/shares/{id}/wraps` gains an optional `forwarded` field an older reader ignores; no migration, no configuration key and no changed default, and a rollback loses only the wraps filed since (an approving device puts them again).\nowes: none — re-pinned sync 0.15.0 → 0.15.5\nowes: none — re-pinned feed 0.6.49 → 0.6.53\nowes: none — re-pinned weather 0.6.49 → 0.6.53\nowes: none — re-pinned stocks 0.6.49 → 0.6.53\nowes: none — re-pinned notes 0.6.49 → 0.6.53\nowes: none — re-pinned tennis 0.6.49 → 0.6.53\nowes: none — re-pinned fetch 0.6.49 → 0.6.53\nowes: none — re-pinned storage 0.6.49 → 0.6.53\nowes: none — re-pinned tooling 0.1.152 → 0.1.153\n",
+  "releaseUrl": "https://github.com/Mambocoding/io/blob/main/synchub/notes/v0.2.399.md"
 }
