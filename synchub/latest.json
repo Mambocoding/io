@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "0.2.410",
-  "publishedAt": "2026-12-11T14:16:41Z",
-  "notes": "## 0.2.410\n\nowes: none — the engine's `syncFolders.tree` rows add `version` and the new `syncFolders.matches{id, path}` answers whether a local file holds the hub's identical content (additive; the floor engine for SyncDesk is the one carrying them; no migration, key or default) (SPEC-239 §3, PCR-SYNCDESK-03)\nowes: none — the web's library members page (`files.members`) and the engine's `library.share`, `library.setRole` and `library.unshare` add a destination and methods (`uiModel` 54, an older client ignores them); no migration, key, default or rollback floor\n",
-  "releaseUrl": "https://github.com/Mambocoding/io/blob/main/synchub/notes/v0.2.410.md"
+  "version": "0.2.411",
+  "publishedAt": "2026-12-11T15:45:12Z",
+  "notes": "## 0.2.411\n\nowes: the engine's `library.create` of an `intermediate` or `zero_knowledge` library carries its signed genesis, wraps and owner-signed epoch-1 descriptor and answers `-32053` (`state: none`) when the account's keys are not set up, so a desktop client calls `account.keys.setUp` before the first keyed library; no configuration key, migration or changed default; the engine needs SyncCore 0.18.3\n\nowes: the engine's `devices.revoke` moves the keyed libraries the engine created to a new epoch (new wraps for the remaining devices, the master key and the accounts shared to, the owner's signed descriptor) and answers `librariesRotated` and `librariesToRotate`; the engine keeps a new public file `created-libraries.json` (ids only) beside `descriptor-heads.json`, which a library created before this release is not in, so it stays in `librariesToRotate`; the account's master key is not rotated yet; no migration, configuration key or changed default (PCR-XR-44)\n",
+  "releaseUrl": "https://github.com/Mambocoding/io/blob/main/synchub/notes/v0.2.411.md"
 }
