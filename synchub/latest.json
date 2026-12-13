@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "0.2.415",
-  "publishedAt": "2026-12-12T19:40:43Z",
-  "notes": "## 0.2.415\n\nowes: none\n",
-  "releaseUrl": "https://github.com/Mambocoding/io/blob/main/synchub/notes/v0.2.415.md"
+  "version": "0.2.416",
+  "publishedAt": "2026-12-13T11:27:53Z",
+  "notes": "## 0.2.416\n\nowes: none — the engine now files the first trusted device's master-key wrap at `account.keys.setUp`, so `account.keys.unlockOnDevice` right after set-up unlocks instead of answering `-32050`; no consumer call changes\n",
+  "releaseUrl": "https://github.com/Mambocoding/io/blob/main/synchub/notes/v0.2.416.md"
 }
