@@ -23,7 +23,7 @@ name: synchub
 
 services:
   synchub:
-    image: ghcr.io/mambocoding/synchub:0.2.467
+    image: ghcr.io/mambocoding/synchub:0.2.469
     restart: unless-stopped
     network_mode: host
     # specs/SPEC-089-security.md §14, agreed decision D13 — the hub needs none of the
@@ -121,7 +121,7 @@ services:
   # never `latest` (specs/SPEC-186-backup-encryption-data-dir-and-pinned-images.md §5).
   synchub-launcher:
     profiles: ["launcher"]
-    image: ghcr.io/mambocoding/synchub-launcher:0.2.467
+    image: ghcr.io/mambocoding/synchub-launcher:0.2.469
     restart: unless-stopped
     volumes:
       # `:ro` keeps the launcher from writing to the socket file. It does NOT limit what the Docker
