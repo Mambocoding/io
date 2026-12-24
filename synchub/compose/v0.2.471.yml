@@ -1,0 +1,158 @@
+# specs/SPECS.md §6, specs/SPEC-249-zero-config-install.md. Download this file, run `docker compose up -d`, open the
+# address the hub logs, and finish in the browser: nothing here has to be filled in, and there is no `.env` to create.
+#
+# network_mode: host, not a published port (specs/SPEC-033-discovery.md §3): mDNS is
+# link-local multicast and does not cross Docker's bridge NAT in either direction, so the responder
+# cannot work on the default network however it is written. The exposure is unchanged by this —
+# the published port already listened on every host interface, and publishing additionally opens
+# the host's own firewall, which host networking does not. Under host networking the hub chooses what it listens on:
+# the LAN address of the interface carrying the default route, else loopback only, never every interface unless an
+# administrator chooses it (specs/SPEC-089-security.md §3). Linux only, which
+# is every NAS this project targets — a platform without it loses discovery and nothing else.
+#
+# A bridged container is not a lesser variant of this, it is a different machine: its only address
+# is Docker's own (172.16/12), which the server cannot tell apart from a LAN address, so it serves
+# on an address no phone can reach and bakes it into the certificate. Keep host networking, or
+# accept losing discovery and publish the port deliberately.
+#
+# The image tag is the release's own version, written on the `image:` lines below by the release that ships this
+# file. To update, press *Apply update* on Settings → About (the launcher, below, rewrites those two tags and keeps
+# `compose.yml.previous`), or replace this file with a newer release's, or edit the tags yourself
+# (specs/SPEC-249-zero-config-install.md §5). Never `latest`: a pinned version is what makes a rollback possible.
+name: synchub
+
+services:
+  synchub:
+    image: ghcr.io/mambocoding/synchub:0.2.471
+    restart: unless-stopped
+    network_mode: host
+    # specs/SPEC-089-security.md §14, agreed decision D13 — the hub needs none of the
+    # default Linux capabilities (it listens on 8443, above the privileged range), can never gain
+    # one through a setuid binary, and writes only to its two volumes and /tmp, so the rest of its
+    # filesystem is read-only.
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+    # A memory ceiling is deliberately not set: a NAS's right number is its own. If you want one,
+    # `mem_limit: 512m` here, and the JVM's MaxRAMPercentage (Dockerfile) sizes itself from it.
+    # mem_limit: 512m
+    volumes:
+      - synchub-data:/data
+      # specs/SPEC-052-launcher.md §5.1 — the one directory the hub shares with the launcher: it reads
+      # out/state.json (the launcher's own folder) and writes request.json at the top. Nothing else, and an install that never starts
+      # the launcher simply has an empty volume here.
+      - launcher-state:/launcher
+      # specs/SPEC-047-hub-snapshots.md §4 — snapshots default to /data/snapshots, on the same disk as
+      # the data they protect. To keep them on another disk, mount a second volume here, uncomment
+      # its entry under `volumes:` at the bottom, and set SYNCHUB_SNAPSHOT_DIR below.
+      # - synchub-snapshots:/snapshots
+      # specs/SPEC-234-libraries-and-volumes.md §2 — libraries live on the default volume inside /data unless you
+      # give them another disk: bind-mount a directory of that disk under /volumes, then declare /volumes/<name> as a
+      # volume (the administrator's storage page). The directory must belong to uid 10001 and be empty.
+      # - /mnt/disk2/synchub:/volumes/disk2
+    environment:
+      # Passes a `.env` an earlier install left beside this file through to the hub, and is empty without one: the hub
+      # then creates and keeps its own keystore password in /data (specs/SPEC-249-zero-config-install.md §2). To supply
+      # one, write it between the quotes in place of the whole ${...}: it then wins, and a hub that already has a
+      # keystore adopts it into that file.
+      SYNCHUB_TLS_KEYSTORE_PASSWORD: "${SYNCHUB_TLS_KEYSTORE_PASSWORD:-}"
+      # Everything below is optional, and each is commented out: the hub detects its address, takes the time zone from
+      # the browser and generates its own secrets. A value written here wins over what the hub would choose.
+      #
+      # The address the hub listens on. Unset, it is the LAN address of the interface carrying the default route; with
+      # none to choose, loopback only (specs/SPEC-249-zero-config-install.md §3). 0.0.0.0 would also listen on a VPN, a
+      # guest network or a container bridge.
+      # SYNCHUB_BIND: "192.168.1.20"
+      # Every request whose Host header is not on this list is refused with a bare "Bad Request"
+      # (specs/SPEC-089-security.md §6). Unset, the list is `synchub.local`, `localhost`, `127.0.0.1` and the address the
+      # hub listens on (specs/SPEC-249-zero-config-install.md §4). A value here replaces that list entirely.
+      # SYNCHUB_ALLOWED_HOSTS: "synchub.local,192.168.1.20"
+      # SYNCHUB_SNAPSHOT_DIR: "/snapshots"
+      # The zone every date and time on the web interface is rendered in. Unset, the setup wizard stores the browser's
+      # own zone, and until then the pages show UTC and say so (specs/SPEC-249-zero-config-install.md §6).
+      # TZ: "Europe/Paris"
+      # Optional. The hub creates and keeps its own key in /data and lets an admin save it from
+      # Settings → Hub backup. Set this only to supply a key yourself (32 random bytes, base64 —
+      # `openssl rand -base64 32`); it then wins over the stored one (specs/SPEC-145-hub-managed-secret-key.md).
+      # SYNCHUB_SECRET_KEY: ""
+      # The directories a storage volume may be declared under, comma-separated; the image's default is /volumes
+      # (specs/SPEC-234-libraries-and-volumes.md §13). Read at start only.
+      # SYNCHUB_STORAGE_ROOTS: "/volumes"
+      # Optional, like SYNCHUB_SECRET_KEY: the key of encryption at rest for managed libraries (32 random bytes,
+      # base64). Unset, the hub generates /data/storage.key the first time an administrator turns it on, and that
+      # file must be kept with your backups: without it, nothing encrypted at rest can be read
+      # (specs/SPEC-234-libraries-and-volumes.md §7). It is never put in a snapshot.
+      # SYNCHUB_STORAGE_KEY: ""
+      # On by default: once a day the hub reads the public release feed to see whether a newer
+      # SyncHub exists, and reports it on Settings → About along with what it owes
+      # (specs/SPEC-113-update-notice.md, specs/SPEC-067-public-release-feed.md). No credential is involved, in
+      # this file or anywhere else. Set to "off" to disable the check entirely.
+      # SYNCHUB_UPDATE_CHECK: "on"
+      # On by default: once a day the hub reads the project's public announcements folder, anonymously (no
+      # credential, cookie or identifier) and lists what is addressed to SyncHub in the panel and in Settings →
+      # Announcements (specs/SPEC-201-announcements.md, specs/SPEC-089-security-egress.md §12.11). Set to "off" and the
+      # hub requests nothing at all.
+      # SYNCHUB_ANNOUNCEMENTS: "on"
+      # An administrator may switch on an unencrypted (plain HTTP) web interface in Settings → Setup →
+      # Reachability, after its risks are stated and accepted (specs/SPEC-218-plain-http-web-interface-opt-in.md). This
+      # key can only force it off: "off" locks that row and opens no second port, whatever was stored. It cannot
+      # switch it on.
+      # SYNCHUB_PLAIN_HTTP: "off"
+      # Replaces the random first-run setup token with a password of your choosing (at least 12
+      # characters) — only while the users table is empty, so it never changes an existing
+      # account. It fixes the password, not a volume that keeps vanishing, and it puts a real
+      # credential where `docker inspect` and anything reading the container's environment can
+      # see it.
+      # SYNCHUB_ADMIN_PASSWORD: ""
+
+  # specs/SPEC-052-launcher.md — OPTIONAL, and off unless you ask for it: `docker compose --profile
+  # launcher up -d`. It is the one container here that holds the Docker socket, which is host
+  # root on this machine, so it is a separate, tiny image that parses nothing from the network but
+  # one release feed and shares nothing with the hub but a directory (specs/SPEC-089-security.md §14).
+  # What it gives you: an *Apply update* button on Settings → About, and a record of every time the
+  # hub died and why — including "the machine ran out of memory".
+  #
+  # Nothing to configure: it reads its own container's compose labels to find this folder and the project, and
+  # rewrites the tags on the two `image:` lines in this file when you apply an update (specs/SPEC-249-zero-config-install.md
+  # §5). `SYNCHUB_PROJECT_DIR` and `SYNCHUB_COMPOSE_PROJECT` still work when set, and win. Its version is the hub's,
+  # never `latest` (specs/SPEC-186-backup-encryption-data-dir-and-pinned-images.md §5).
+  synchub-launcher:
+    profiles: ["launcher"]
+    image: ghcr.io/mambocoding/synchub-launcher:0.2.471
+    restart: unless-stopped
+    volumes:
+      # `:ro` keeps the launcher from writing to the socket file. It does NOT limit what the Docker
+      # API will do for anything that can connect to it — that is the whole of the risk, and
+      # specs/SPEC-052-launcher.md §6 is the accounting.
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - launcher-state:/state
+      # This folder, mounted whole and writable: the launcher rewrites the tags in compose.yml by writing a temporary
+      # file here and renaming it over compose.yml, which keeps the rename on one filesystem. Compose resolves the
+      # `.` on the host, and the launcher tells Compose the host path, so every relative path in this file keeps meaning
+      # what it means to you.
+      - .:/project
+    environment:
+      # The service to pull and recreate. Never this launcher's own service, which it refuses.
+      SYNCHUB_SERVICE: "synchub"
+      SYNCHUB_LAUNCHER_POLL_SECONDS: "${SYNCHUB_LAUNCHER_POLL_SECONDS:-10}"
+
+# specs/SPEC-031-data-durability.md §5 — the top-level `name:` above fixes the Compose project regardless
+# of the directory this file is run from, and the `name:` below fixes the volume to the literal
+# string `synchub-data`, with no project prefix at all.
+#
+# READ THIS LINE BEFORE YOU START AN EXISTING HUB ON THIS FILE. A hub installed before the pin
+# keeps its data under the prefixed name `<project>_synchub-data`, and Compose will happily create
+# an empty `synchub-data` beside it and start a hub that looks factory-fresh. Run
+# `docker volume ls`, and if yours is prefixed either migrate it (the commands are in
+# specs/RELEASES.md, 0.1.32) or write your own name here — `name: synchub_synchub-data` is a
+# supported answer and the field is explicit so that it can be one.
+volumes:
+  synchub-data:
+    name: synchub-data
+  launcher-state:
+    name: synchub-launcher-state
+  # synchub-snapshots:
+  #   name: synchub-snapshots
