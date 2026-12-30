@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "0.2.484",
-  "publishedAt": "2026-12-29T16:11:32Z",
-  "notes": "## 0.2.484\n\nowes: none — the game's package approved for a coming page (SPEC-256); nothing of it is in the image yet\n\nowes: none — the image now carries the Factory game's files, answered to signed-in accounts at `/factory/files/` (also over plain HTTP, once opened), and its licences in `THIRD-PARTY-NOTICES`; no page shows it yet. No migration, no configuration key, no wire collection, rollback safe (SPEC-256)\n\nowes: none — signed-in accounts get a *Factory* entry in the web panel and the game's page at `/factory` (also over plain HTTP, once opened), the one page allowed to compile WebAssembly. No migration, no configuration key, no wire collection, rollback safe (SPEC-256)\n",
-  "releaseUrl": "https://github.com/Mambocoding/io/blob/main/synchub/notes/v0.2.484.md"
+  "version": "0.2.486",
+  "publishedAt": "2026-12-30T08:17:40Z",
+  "notes": "## 0.2.486\n\nowes: none — the browser's *Factory* game is kept on the hub and goes on from a phone and back: a new per-user wire collection, `factory.game`, one record `current`, which a hub rolled back keeps and does not show. No migration, no configuration key, rollback safe (SPEC-257 §6)\n\nowes: none — *Factory* is drawn inside the interface with a full-screen button, the game in an isolated frame at `/factory/frame`. The game's published files under `/factory/files/` are now answered without a session, to any origin, while the app is on (SPEC-257 §7). No migration, no configuration key, no wire collection, rollback safe\n\nowes: none — the web and the guide say *Apps* where French, German, Spanish and Dutch said *Applications* (SPEC-257 §2)\n\nowes: a client: SyncDesk — `uiModel` 72: the app `factory` with the icon token `app(factory)` and the destination `factory` (layout `canvas`, session needed), its body a sentence and a link to the hub's `/factory` (SPEC-257 §5). No migration, no configuration key, no wire collection, rollback safe\n\nowes: an administrator switches *Factory* on in Settings → *Apps*: it is now an app of the hub, off by default, and the *Factory* entry every account had in the web panel is gone until then (SPEC-257 §1). No migration, no configuration key, rollback safe\n",
+  "releaseUrl": "https://github.com/Mambocoding/io/blob/main/synchub/notes/v0.2.486.md"
 }
