@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "0.6.0",
-  "publishedAt": "2027-01-01T20:47:34Z",
-  "notes": "## 0.6.0\n\nowes: none — where the address rule sits in the code changes, nothing a hub does\n\nowes: none — the Notes app now sits behind the app contract (SPEC-269): its pages, URLs, data and attachments are unchanged, only its script and style sheet have new addresses; no migration, configuration key or wire collection changes, the first start sweeps the trash once more (only what was due is purged), and a rollback works\n\nowes: none — the panel can be widened on the Tennis pages again; contract `0.6` changes what an app compiles against, and no migration, configuration key, wire collection or stored value changes\n\nowes: none — About says an update is in progress, rather than interrupted, while the launcher is still checking it\n\nowes: none — another app picked in the panel is now loaded whole, so Notes reached from Feeds drags its cards and keeps what was typed; contract `0.7` changes what an app compiles against, and no migration, configuration key, wire collection or stored value changes\n\nowes: none\n\nowes: none — Notes' interface model and payload codecs moved to a module of their own; same pages, addresses, facts, desktop exports, data and wire, and rolling back is as before\n",
-  "releaseUrl": "https://github.com/Mambocoding/io/blob/main/synchub/notes/v0.6.0.md"
+  "version": "0.6.1",
+  "publishedAt": "2027-01-01T21:36:07Z",
+  "notes": "## 0.6.1\n\nowes: none\n\nowes: none — re-pinned tooling 0.1.185 → 0.1.188\n\nowes: none — the engine no longer reads a synced file or folder replaced by a link as deleted, so the hub keeps its copy; no migration, configuration key, wire collection or default changes, and rolling back works\n",
+  "releaseUrl": "https://github.com/Mambocoding/io/blob/main/synchub/notes/v0.6.1.md"
 }
