@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "0.6.1",
-  "publishedAt": "2027-01-01T21:36:07Z",
-  "notes": "## 0.6.1\n\nowes: none\n\nowes: none — re-pinned tooling 0.1.185 → 0.1.188\n\nowes: none — the engine no longer reads a synced file or folder replaced by a link as deleted, so the hub keeps its copy; no migration, configuration key, wire collection or default changes, and rolling back works\n",
-  "releaseUrl": "https://github.com/Mambocoding/io/blob/main/synchub/notes/v0.6.1.md"
+  "version": "0.6.2",
+  "publishedAt": "2027-01-02T08:37:31Z",
+  "notes": "## 0.6.2\n\nowes: none — tests only: Tennis and Notes model tests ask every page of their catalogue for a body and every emitted command for an engine method (SPEC-166 §9)\n\nowes: none — re-pinned feed 0.11.3 → 0.11.5\n\nowes: none — re-pinned weather 0.11.3 → 0.11.5\n\nowes: none — re-pinned stocks 0.11.3 → 0.11.5\n\nowes: none — re-pinned notes 0.11.3 → 0.11.5\n\nowes: none — re-pinned tennis 0.11.3 → 0.11.5\n\nowes: none — re-pinned fetch 0.11.3 → 0.11.5\n\nowes: none — re-pinned mediameta 0.11.3 → 0.11.5\n\nowes: none — re-pinned storage 0.11.3 → 0.11.5\n\nowes: SyncDesk — `ui.act` of `notes.title` and `notes.body` answers a `banner` when the save became a conflict copy (its link opens the copy in `notes.all` or `notes.archive`) or was dropped because the note is in the trash; a client that draws an outcome's banner needs nothing. No `uiModel` change, no migration, no configuration key, rollback safe (SPEC-168 §8)\n\nowes: none — a tennis follow already removed (its mute, round or removal) answers the action's ordinary outcome, the page read again, instead of an error banner; no `uiModel` change, no migration, no configuration key, rollback safe (SPEC-168 §8)\n",
+  "releaseUrl": "https://github.com/Mambocoding/io/blob/main/synchub/notes/v0.6.2.md"
 }
