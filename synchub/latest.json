@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "0.6.2",
-  "publishedAt": "2027-01-02T08:37:31Z",
-  "notes": "## 0.6.2\n\nowes: none — tests only: Tennis and Notes model tests ask every page of their catalogue for a body and every emitted command for an engine method (SPEC-166 §9)\n\nowes: none — re-pinned feed 0.11.3 → 0.11.5\n\nowes: none — re-pinned weather 0.11.3 → 0.11.5\n\nowes: none — re-pinned stocks 0.11.3 → 0.11.5\n\nowes: none — re-pinned notes 0.11.3 → 0.11.5\n\nowes: none — re-pinned tennis 0.11.3 → 0.11.5\n\nowes: none — re-pinned fetch 0.11.3 → 0.11.5\n\nowes: none — re-pinned mediameta 0.11.3 → 0.11.5\n\nowes: none — re-pinned storage 0.11.3 → 0.11.5\n\nowes: SyncDesk — `ui.act` of `notes.title` and `notes.body` answers a `banner` when the save became a conflict copy (its link opens the copy in `notes.all` or `notes.archive`) or was dropped because the note is in the trash; a client that draws an outcome's banner needs nothing. No `uiModel` change, no migration, no configuration key, rollback safe (SPEC-168 §8)\n\nowes: none — a tennis follow already removed (its mute, round or removal) answers the action's ordinary outcome, the page read again, instead of an error banner; no `uiModel` change, no migration, no configuration key, rollback safe (SPEC-168 §8)\n",
-  "releaseUrl": "https://github.com/Mambocoding/io/blob/main/synchub/notes/v0.6.2.md"
+  "version": "0.6.10",
+  "publishedAt": "2027-01-02T13:46:31Z",
+  "notes": "## 0.6.10\n\nowes: a former default volume holding files kept by apps can be retired only after a garbage collection has copied them to the default volume: run it under Settings → Storage, or wait for the nightly one. A volume already retired that is still attached gives its files back at the next collection\n\nowes: none\n\nowes: none — an upload refused or given up half read no longer stops the hub; the body limits and their answers are unchanged\n\nowes: a new migration (V072): going back to the previous version stops working. Two volumes given the same replica folder now fail their replica runs as `refused`: give each its own folder under Settings → Storage → Replica; each then copies everything again\n",
+  "releaseUrl": "https://github.com/Mambocoding/io/blob/main/synchub/notes/v0.6.10.md"
 }
