@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "0.6.10",
-  "publishedAt": "2027-01-02T13:46:31Z",
-  "notes": "## 0.6.10\n\nowes: a former default volume holding files kept by apps can be retired only after a garbage collection has copied them to the default volume: run it under Settings → Storage, or wait for the nightly one. A volume already retired that is still attached gives its files back at the next collection\n\nowes: none\n\nowes: none — an upload refused or given up half read no longer stops the hub; the body limits and their answers are unchanged\n\nowes: a new migration (V072): going back to the previous version stops working. Two volumes given the same replica folder now fail their replica runs as `refused`: give each its own folder under Settings → Storage → Replica; each then copies everything again\n",
-  "releaseUrl": "https://github.com/Mambocoding/io/blob/main/synchub/notes/v0.6.10.md"
+  "version": "0.6.11",
+  "publishedAt": "2027-01-02T16:35:58Z",
+  "notes": "## 0.6.11\n\nowes: none\nowes: none — the engine no longer deletes on the hub an online-only file renamed here (a doubtful one is listed as `diverged`), writes over a hidden link or file, or pauses a folder for one file in use; no new key or method, rollback safe (SPEC-239; DCR-SYNCHUB-260, 261, 264, 267, 333, 334, 338, 379).\nowes: none — an upload whose connection is cut is refused and leaves the file it was written over as it was, instead of storing the part that arrived; no migration, no configuration key, rollback safe (SPEC-185; DCR-SYNCHUB-405).\nowes: none — re-pinned sync 0.26.2 → 0.26.4\nowes: none — tests only: the body limit load test allows for a connection the test machine drops\nowes: none — the architecture test joins the quick checks of every batch (`CLAUDE.md` *Stack*); nothing shipped differs\n",
+  "releaseUrl": "https://github.com/Mambocoding/io/blob/main/synchub/notes/v0.6.11.md"
 }
